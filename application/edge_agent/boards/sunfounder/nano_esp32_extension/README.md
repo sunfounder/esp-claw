@@ -23,6 +23,8 @@ The pin map matches SunFounder_NanoESP32_Extension v1.1.1 (after the 2026-11 boa
 - The GIFs are re-encoded as opaque full frames: the upstream transparent delta frames render as hollow rings in LVGL's `lv_gif` decoder. The five automatic-state GIFs are bundled in SYSTEM (`fatfs_image/system/otto_emoji`), while all 21 are read from DATA `/sdcard/otto_emoji/<name>.gif` first; copy the 21 files there for every expression.
 - The `eyes` Lua module + bundled Agent skill (`components/lua_modules/lua_module_eyes`) is enabled by `CONFIG_APP_LUA_MODULE_EYES=y`. The Agent can call `eyes.set(name, hold_ms)` via `lua_exec` to override the face for 100..60000 ms (default 4000), then automatic state mapping resumes; `eyes.auto()` clears it. Verified on 2026-12-23: automatic `thinking → happy → neutral`, and an Agent chat request produced `eyes.set("winking", 5000)` → winking → thinking → happy → neutral.
 
+- Photo preview: after `take_picture` saves a JPEG it calls `eyes.show_photo(path)`. System UI decodes the camera JPEG at 320x240 (halves its 614400-byte allocation to 153600 bytes so it fits the fragmented PSRAM), box-downscales it to 208x156 and shows it directly as a rounded-corner (radius 18) image at the top without any border or outer frame; the Otto GIF is scaled to 150x150 and moved below. The preview stays after the reply and clears automatically when the next Agent question enters working state after an idle gap; `eyes.clear_photo()` also clears it. Verified with a real take_picture call and LVGL snapshot.
+
 ## Build
 
 ```sh

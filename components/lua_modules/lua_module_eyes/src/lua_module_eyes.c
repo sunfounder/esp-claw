@@ -43,11 +43,38 @@ static int lua_eyes_auto(lua_State *L)
     return 1;
 }
 
+static int lua_eyes_show_photo(lua_State *L)
+{
+    const char *path = luaL_checkstring(L, 1);
+    esp_err_t err = system_ui_eyes_show_photo(path);
+    if (err != ESP_OK) {
+        lua_pushnil(L);
+        lua_pushfstring(L, "eyes.show_photo failed: %s", esp_err_to_name(err));
+        return 2;
+    }
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
+static int lua_eyes_clear_photo(lua_State *L)
+{
+    esp_err_t err = system_ui_eyes_clear_photo();
+    if (err != ESP_OK) {
+        lua_pushnil(L);
+        lua_pushfstring(L, "eyes.clear_photo failed: %s", esp_err_to_name(err));
+        return 2;
+    }
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
 int luaopen_eyes(lua_State *L)
 {
     static const luaL_Reg s_funcs[] = {
         {"set", lua_eyes_set},
         {"auto", lua_eyes_auto},
+        {"show_photo", lua_eyes_show_photo},
+        {"clear_photo", lua_eyes_clear_photo},
         {NULL, NULL},
     };
     luaL_newlib(L, s_funcs);

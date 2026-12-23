@@ -134,6 +134,17 @@ local function run()
     tostring(frame_info.pixel_format),
     frame_info.timestamp_us
   ))
+
+  -- Show the saved photo above the Otto eyes when that home widget exists.
+  local eyes_ok, eyes = pcall(require, "eyes")
+  if eyes_ok and type(eyes.show_photo) == "function" then
+    local preview_ok, preview_err = eyes.show_photo(save_path)
+    if preview_ok then
+      print("[take_picture] preview: shown above eyes until the next question")
+    else
+      print("[take_picture] preview unavailable: " .. tostring(preview_err))
+    end
+  end
 end
 
 -- 6. Epilogue

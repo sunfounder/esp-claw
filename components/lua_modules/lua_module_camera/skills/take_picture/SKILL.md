@@ -1,7 +1,7 @@
 ---
 {
   "name": "take_picture",
-  "description": "Take one photo with the first available video camera and save it as a JPEG file."
+  "description": "Take one photo with the first available video camera, save it as a JPEG file, and show a preview above the eyes when available."
 }
 ---
 
@@ -21,3 +21,4 @@ All args are optional:
 - `skip_frames`: warm-up frames to discard, default 3; raise it when the image is too dark.
 
 Neither `filename` nor `dir` may contain `/`, `\`, or `..`. Report the saved path, size, and resolution from the script output.
+On boards with the eyes home widget, the script also calls `eyes.show_photo(save_path)`: the saved photo appears in a rounded card above the smaller Otto eyes until the next user question starts. If preview fails, still report the saved path.

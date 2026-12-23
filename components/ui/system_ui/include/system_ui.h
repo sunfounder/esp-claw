@@ -148,6 +148,32 @@ esp_err_t system_ui_eyes_set_expression(const char *expression, uint32_t hold_ms
  */
 esp_err_t system_ui_eyes_resume_auto(void);
 
+
+/**
+ * @brief Show a captured JPEG above the Otto eyes as a rounded preview card
+ *
+ *        The request is asynchronous: a System UI timer loads and scales the
+ *        photo, shrinks/moves the eyes down, and replaces any previous photo.
+ *        The preview stays until the next Agent question starts after an idle
+ *        gap (or until system_ui_eyes_clear_photo is called).
+ *        Available when CONFIG_SYSTEM_UI_HOME_EYES is enabled.
+ *
+ * @param[in] path  JPEG file VFS path (absolute), or a relative DATA/SYSTEM path
+ *
+ * @return
+ *       - ESP_OK                 Request accepted
+ *       - ESP_ERR_INVALID_ARG    path is NULL, empty or too long
+ *       - ESP_ERR_INVALID_STATE  System UI or its eyes widget is not running
+ */
+esp_err_t system_ui_eyes_show_photo(const char *path);
+
+/**
+ * @brief Remove the photo preview and restore the full-size Otto eyes
+ *
+ * @return ESP_OK
+ */
+esp_err_t system_ui_eyes_clear_photo(void);
+
 #ifdef __cplusplus
 }
 #endif
