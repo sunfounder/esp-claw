@@ -262,6 +262,13 @@ menu "Lua Modules"
         bool "Enable display Lua module"
         default y
 
+    config APP_LUA_MODULE_EYES
+        bool "Enable eyes expression Lua module"
+        depends on SYSTEM_UI_HOME_EYES
+        default y
+        help
+            Expose eyes.set/eyes.auto to Lua and the Agent for timed face expressions.
+
     config APP_LUA_MODULE_ENVIRONMENTAL_SENSOR
         bool "Enable environmental sensor Lua module"
         default n

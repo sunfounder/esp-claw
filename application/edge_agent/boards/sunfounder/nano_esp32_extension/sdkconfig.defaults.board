@@ -33,3 +33,5 @@ CONFIG_LUA_MODULE_BOARD_MANAGER_CAMERA_FACING_BACK=y
 
 # Show the custom animated eyes on the System UI home screen (Agent expressions).
 CONFIG_SYSTEM_UI_HOME_EYES=y
+CONFIG_LV_USE_GIF=y
+CONFIG_APP_LUA_MODULE_EYES=y

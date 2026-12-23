@@ -100,6 +100,9 @@
 #if CONFIG_APP_LUA_MODULE_DISPLAY
 #include "lua_module_display.h"
 #endif
+#if CONFIG_APP_LUA_MODULE_EYES
+#include "lua_module_eyes.h"
+#endif
 #if CONFIG_APP_LUA_MODULE_ENVIRONMENTAL_SENSOR
 #include "lua_module_environmental_sensor.h"
 #endif
@@ -240,6 +243,9 @@ static const claw_lua_module_desc_t *const s_modules[] = {
 #endif
 #if CONFIG_APP_LUA_MODULE_DISPLAY
     &lua_module_display_desc,
+#endif
+#if CONFIG_APP_LUA_MODULE_EYES
+    &lua_module_eyes_desc,
 #endif
 #if CONFIG_APP_LUA_MODULE_ENVIRONMENTAL_SENSOR
     &lua_module_environmental_sensor_desc,

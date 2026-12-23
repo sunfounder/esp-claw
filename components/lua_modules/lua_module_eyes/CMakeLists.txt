@@ -1,0 +1,9 @@
+idf_component_register(
+    SRCS
+        "src/lua_module_eyes.c"
+    INCLUDE_DIRS
+        "include"
+    REQUIRES
+        claw_lua_runtime
+        system_ui
+)

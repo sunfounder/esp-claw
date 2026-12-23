@@ -157,6 +157,10 @@ dependencies:
     rules:
     - if: $CONFIG{APP_LUA_MODULE_DISPLAY} == True
     path: ../../../components/lua_modules/lua_module_display
+  lua_module_eyes:
+    rules:
+    - if: $CONFIG{APP_LUA_MODULE_EYES} == True
+    path: ../../../components/lua_modules/lua_module_eyes
   lua_module_environmental_sensor:
     rules:
     - if: $CONFIG{APP_LUA_MODULE_ENVIRONMENTAL_SENSOR} == True

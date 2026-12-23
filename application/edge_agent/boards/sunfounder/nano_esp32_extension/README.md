@@ -18,7 +18,10 @@ The pin map matches SunFounder_NanoESP32_Extension v1.1.1 (after the 2026-11 boa
 - Board-manager SD (`fs_sdcard`) is the writable DATA root when mounted. Do not use a non-FAT card; there is no automatic formatting.
 - The camera fields use the GC2145 default RGB565-BE 640x480 format. OV2640/OV3660 sensor drivers are enabled as well so the alternative camera modules can be detected.
 - Verified on 2026-12-22: display init + System UI, SD mount, GC2145 detection + capture, and a Lua camera preview App.
-- The board enables the new `CONFIG_SYSTEM_UI_HOME_EYES` System UI home widget (`components/ui/system_ui/src/home_eyes.c`) instead of the lobster: animated eyes that follow ESP-Claw agent activity — idle with blinking, thinking while working, wide eyes while waiting, happy on success, sad on failure, sleepy while the agent is not ready. The option defaults to n; this board's `sdkconfig.defaults.board` sets it to y.
+- Verified on 2026-12-23: Otto GIF home renders opaque white eyes (LVGL snapshot), automatic and Agent-requested expressions switch correctly.
+- The board enables `CONFIG_SYSTEM_UI_HOME_EYES` System UI home widget (`components/ui/system_ui/src/home_eyes.c`) instead of the lobster. It plays the ready-made 240x240 Otto emoji GIFs from `txp666/otto-emoji-gif-component` v1.4.0 (MIT): idle → `neutral`, working/waiting → `thinking`, success → `happy` (4 s), failure → `sad` (4 s), not ready → `sleepy`. `CONFIG_LV_USE_GIF=y` is required.
+- The GIFs are re-encoded as opaque full frames: the upstream transparent delta frames render as hollow rings in LVGL's `lv_gif` decoder. The five automatic-state GIFs are bundled in SYSTEM (`fatfs_image/system/otto_emoji`), while all 21 are read from DATA `/sdcard/otto_emoji/<name>.gif` first; copy the 21 files there for every expression.
+- The `eyes` Lua module + bundled Agent skill (`components/lua_modules/lua_module_eyes`) is enabled by `CONFIG_APP_LUA_MODULE_EYES=y`. The Agent can call `eyes.set(name, hold_ms)` via `lua_exec` to override the face for 100..60000 ms (default 4000), then automatic state mapping resumes; `eyes.auto()` clears it. Verified on 2026-12-23: automatic `thinking → happy → neutral`, and an Agent chat request produced `eyes.set("winking", 5000)` → winking → thinking → happy → neutral.
 
 ## Build
 

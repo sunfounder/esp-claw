@@ -117,6 +117,37 @@ esp_err_t system_ui_update_network(const system_ui_network_state_t *state);
  */
 void system_ui_click_feedback(void);
 
+/**
+ * @brief Override the animated eyes on the home screen for a limited time
+ *
+ *        While an override is active it takes priority over the Agent activity
+ *        mapping. When hold_ms expires the eyes resume following Agent phase.
+ *        A later call replaces the previous override.
+ *        Available when CONFIG_SYSTEM_UI_HOME_EYES is enabled.
+ *
+ *        The face is one of the ready-made Otto emoji GIF expressions
+ *        (see otto_emoji_gif.h, 21 names): neutral, happy, laughing, funny,
+ *        sad, angry, crying, loving, embarrassed, surprised, shocked,
+ *        thinking, winking, cool, relaxed, delicious, kissy, confident,
+ *        sleepy, silly, confused.
+ *
+ * @param[in] expression  Otto emoji GIF name, e.g. "happy" or "thinking"
+ * @param[in] hold_ms     Duration of the override in milliseconds; 100..60000
+ *
+ * @return
+ *       - ESP_OK                 Override accepted
+ *       - ESP_ERR_INVALID_ARG    Unknown expression or hold_ms out of range
+ *       - ESP_ERR_INVALID_STATE  System UI or its eyes widget is not running
+ */
+esp_err_t system_ui_eyes_set_expression(const char *expression, uint32_t hold_ms);
+
+/**
+ * @brief Clear any manual eyes override and follow Agent activity again
+ *
+ * @return ESP_OK
+ */
+esp_err_t system_ui_eyes_resume_auto(void);
+
 #ifdef __cplusplus
 }
 #endif
