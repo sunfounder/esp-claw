@@ -221,7 +221,7 @@ static void system_ui_delete_ui_locked(void)
     s_ui.home_reload_pending = false;
     display_service_set_default_screen_locked(NULL);
     system_ui_delete_home_locked();
-#if CONFIG_SYSTEM_UI_HOME_LOBSTER
+#if CONFIG_SYSTEM_UI_HOME_LOBSTER || CONFIG_SYSTEM_UI_HOME_EYES
     s_ui.get_agent_activity = NULL;
     s_ui.agent_activity_ctx = NULL;
 #endif
@@ -269,7 +269,7 @@ esp_err_t system_ui_start(const system_ui_config_t *config)
     ESP_GOTO_ON_ERROR(system_ui_vibration_init(), fail, SYSTEM_UI_TAG, "init vibration failed");
 
     ESP_GOTO_ON_ERROR(system_ui_lock(), fail, SYSTEM_UI_TAG, "lock failed");
-#if CONFIG_SYSTEM_UI_HOME_LOBSTER
+#if CONFIG_SYSTEM_UI_HOME_LOBSTER || CONFIG_SYSTEM_UI_HOME_EYES
     s_ui.get_agent_activity = config ? config->get_agent_activity : NULL;
     s_ui.agent_activity_ctx = config ? config->agent_activity_ctx : NULL;
 #endif

@@ -1,0 +1,27 @@
+version: 1.0.0
+# Peripherals for the SunFounder Nano ESP32 Extension.
+# Pin numbers are raw ESP32-S3 GPIOs, matching SunFounder_NanoESP32_Extension v1.1.1.
+peripherals:
+  - name: i2c_master
+    type: i2c
+    role: master
+    config:
+      port: 0
+      pins:
+        sda: 5
+        scl: 6
+
+  # ST7789 2.4-inch 240x320 display: SCK=A1/GPIO2, MOSI=B0/GPIO46, CS=D13/GPIO48, DC=A0/GPIO1.
+  # Reset is RC-tied on the board and the backlight is always on.
+  - name: spi_display
+    type: spi
+    role: master
+    config:
+      spi_bus_config:
+        spi_port: SPI2_HOST
+        mosi_io_num: 46
+        miso_io_num: -1
+        sclk_io_num: 2
+        quadwp_io_num: -1
+        quadhd_io_num: -1
+        max_transfer_sz: 153600

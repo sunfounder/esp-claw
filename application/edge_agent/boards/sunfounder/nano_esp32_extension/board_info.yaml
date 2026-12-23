@@ -1,0 +1,5 @@
+version: 1.0.0
+board: nano_esp32_extension
+chip: esp32s3
+description: "SunFounder Nano ESP32 Extension (Arduino Nano ESP32 + 2.4-inch ST7789 display + GC2145 DVP camera + microSD SDMMC 1-bit)"
+manufacturer: "SunFounder"

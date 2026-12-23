@@ -1,0 +1,98 @@
+version: 1.0.0
+# Devices for the SunFounder Nano ESP32 Extension.
+# Pin numbers are raw ESP32-S3 GPIOs, matching SunFounder_NanoESP32_Extension v1.1.1.
+devices:
+
+  # GC2145 DVP camera on the 24-pin FFC connector.
+  # The kit camera also accepts OV2640/OV3660 modules with the same pinout.
+  - name: camera
+    type: camera
+    sub_type: dvp
+    version: default
+    config:
+      dvp_config:
+        reset_io: -1
+        pwdn_io: -1
+        vsync_io: 7
+        de_io: 8
+        pclk_io: 21
+        xclk_io: 10
+        xclk_freq: 16000000
+        data_width: CAM_CTLR_DATA_WIDTH_8
+        data_io:
+          data_io_0: 47
+          data_io_1: 13
+          data_io_2: 12
+          data_io_3: 14
+          data_io_4: 38
+          data_io_5: 18
+          data_io_6: 17
+          data_io_7: 9
+          data_io_8: -1
+          data_io_9: -1
+          data_io_10: -1
+          data_io_11: -1
+          data_io_12: -1
+          data_io_13: -1
+          data_io_14: -1
+          data_io_15: -1
+    peripherals:
+      - i2c_name: i2c_master
+        frequency: 100000
+
+  # ST7789 2.4-inch 240x320, portrait, BGR, inverted, MADCTL 0x00 (same as the Arduino library).
+  - name: display_lcd
+    chip: st7789
+    type: display_lcd
+    sub_type: spi
+    version: default
+    config:
+      mirror_x: false
+      mirror_y: false
+      swap_xy: false
+      invert_color: true
+      x_max: 240
+      y_max: 320
+      io_spi_config:
+        cs_gpio_num: 48
+        dc_gpio_num: 1
+        spi_mode: 0
+        pclk_hz: 27000000
+      lcd_panel_config:
+        reset_gpio_num: -1
+        rgb_ele_order: LCD_RGB_ELEMENT_ORDER_RGB
+        bits_per_pixel: 16
+        data_endian: LCD_RGB_DATA_ENDIAN_BIG
+        flags:
+          reset_active_high: false
+    peripherals:
+      - spi_name: spi_display
+
+  # microSD in SDMMC 1-bit mode: CLK=A3/GPIO4, CMD=A4/GPIO11, D0=A2/GPIO3.
+  - name: fs_sdcard
+    type: fs_fat
+    sub_type: sdmmc
+    version: default
+    config:
+      mount_point: "/sdcard"
+      vfs_config:
+        format_if_mount_failed: false
+        max_files: 5
+      sub_config:
+        slot: SDMMC_HOST_SLOT_1
+        frequency: SDMMC_FREQ_DEFAULT
+        bus_width: 1
+        slot_flags: SDMMC_SLOT_FLAG_INTERNAL_PULLUP
+        pins:
+          clk: 4
+          cmd: 11
+          d0: 3
+          d1: -1
+          d2: -1
+          d3: -1
+          d4: -1
+          d5: -1
+          d6: -1
+          d7: -1
+          cd: -1
+          wp: -1

@@ -43,7 +43,7 @@ static void launcher_select(const system_ui_launcher_item_t *selection, void *ct
     }
 }
 
-#if CONFIG_SYSTEM_UI_HOME_LOBSTER
+#if CONFIG_SYSTEM_UI_HOME_LOBSTER || CONFIG_SYSTEM_UI_HOME_EYES
 // Runs under the LVGL lock; shutdown quiesces the UI before the Agent host is released.
 static esp_err_t get_agent_activity(system_ui_agent_activity_t *out, void *ctx)
 {
@@ -86,7 +86,7 @@ static esp_err_t get_agent_activity(system_ui_agent_activity_t *out, void *ctx)
 
 esp_err_t app_ui_start(app_runtime_handle_t runtime)
 {
-#if CONFIG_SYSTEM_UI_HOME_LOBSTER
+#if CONFIG_SYSTEM_UI_HOME_LOBSTER || CONFIG_SYSTEM_UI_HOME_EYES
     const system_ui_config_t ui = {.get_agent_activity = get_agent_activity, .agent_activity_ctx = runtime};
     ESP_RETURN_ON_ERROR(system_ui_start(&ui), TAG, "start system UI failed");
 #else
@@ -107,7 +107,7 @@ esp_err_t app_ui_set_network_status(wifi_manager_handle_t wifi, const wifi_manag
         .ap_ssid = status->ap_active ? status->ap_ssid : NULL,
         .ap_ip = status->ap_ip,
     };
-#if CONFIG_SYSTEM_UI_HOME_LOBSTER
+#if CONFIG_SYSTEM_UI_HOME_LOBSTER || CONFIG_SYSTEM_UI_HOME_EYES
     wifi_manager_ap_credentials_t credentials;
     if (status->ap_active && !status->sta_connected && wifi_manager_get_ap_credentials(wifi, &credentials) == ESP_OK) {
         state.ap_ssid = credentials.ssid;

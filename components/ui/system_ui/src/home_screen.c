@@ -95,6 +95,9 @@ static void system_ui_home_set_visible_locked(bool visible)
 #if CONFIG_SYSTEM_UI_HOME_LOBSTER
     system_ui_home_lobster_set_visible_locked(visible);
 #endif
+#if CONFIG_SYSTEM_UI_HOME_EYES
+    system_ui_home_eyes_set_visible_locked(visible);
+#endif
 }
 
 void system_ui_home_sync_visibility_locked(void)
@@ -206,6 +209,14 @@ static esp_err_t system_ui_create_home_tile_locked(void)
     compact_clock = lobster == ESP_OK;
     if (lobster != ESP_OK && lobster != ESP_ERR_NOT_SUPPORTED) {
         ESP_LOGW(SYSTEM_UI_TAG, "Home lobster unavailable: %s", esp_err_to_name(lobster));
+    }
+#endif
+#if CONFIG_SYSTEM_UI_HOME_EYES
+    int32_t eyes_header_bottom = compact_clock_y + (inline_time ? compact_status_h : compact_clock_h);
+    esp_err_t eyes = system_ui_home_eyes_create_locked(eyes_header_bottom + layout.pad / 3, layout.pad);
+    compact_clock = eyes == ESP_OK;
+    if (eyes != ESP_OK && eyes != ESP_ERR_NOT_SUPPORTED) {
+        ESP_LOGW(SYSTEM_UI_TAG, "Home eyes unavailable: %s", esp_err_to_name(eyes));
     }
 #endif
     if (compact_clock) {
@@ -338,6 +349,9 @@ void system_ui_delete_home_locked(void)
 {
 #if CONFIG_SYSTEM_UI_HOME_LOBSTER
     system_ui_home_lobster_delete_locked();
+#endif
+#if CONFIG_SYSTEM_UI_HOME_EYES
+    system_ui_home_eyes_delete_locked();
 #endif
     if (s_ui.home_clock_timer) {
         lv_timer_delete(s_ui.home_clock_timer);

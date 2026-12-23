@@ -158,6 +158,9 @@ typedef struct {
 #if CONFIG_SYSTEM_UI_HOME_LOBSTER
 typedef struct system_ui_home_lobster_t *system_ui_home_lobster_handle_t;
 #endif
+#if CONFIG_SYSTEM_UI_HOME_EYES
+typedef struct system_ui_home_eyes_t *system_ui_home_eyes_handle_t;
+#endif
 
 typedef struct {
     lv_obj_t *home_screen;
@@ -171,6 +174,11 @@ typedef struct {
 #if CONFIG_SYSTEM_UI_HOME_LOBSTER
     system_ui_home_lobster_handle_t home_lobster;
     bool touch_available;
+#endif
+#if CONFIG_SYSTEM_UI_HOME_EYES
+    system_ui_home_eyes_handle_t home_eyes;
+#endif
+#if CONFIG_SYSTEM_UI_HOME_LOBSTER || CONFIG_SYSTEM_UI_HOME_EYES
     system_ui_agent_activity_cb_t get_agent_activity;
     void *agent_activity_ctx;
 #endif
@@ -242,6 +250,11 @@ void system_ui_home_update_locked(void);
 void system_ui_home_sync_visibility_locked(void);
 void system_ui_delete_home_locked(void);
 void system_ui_load_screen_locked(lv_obj_t *screen);
+#if CONFIG_SYSTEM_UI_HOME_EYES
+esp_err_t system_ui_home_eyes_create_locked(int32_t top, int32_t pad);
+void system_ui_home_eyes_set_visible_locked(bool visible);
+void system_ui_home_eyes_delete_locked(void);
+#endif
 #if CONFIG_SYSTEM_UI_HOME_LOBSTER
 esp_err_t system_ui_home_lobster_create_locked(int32_t top, int32_t pad);
 void system_ui_home_lobster_set_visible_locked(bool visible);
